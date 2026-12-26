@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<title>笔尖之外 · Codex 的看笔杆猜字实验</title>
+<meta name="description" content="一段没有拍到笔尖的录像，能读出多少字？跟着 Codex 把手机实拍、三维示意和推算笔迹放到同一条时间线上，再与 Goodnotes 原稿逐行对照。">
+<link rel="canonical" href="https://jazzwind.github.io/beyond-the-pen/">
+<meta property="og:title" content="笔尖之外 · 只看笔杆，能猜出写了什么吗？">
+<meta property="og:description" content="先看一段手机侧拍，再把实拍、推算笔迹和原稿叠在一起，亲手验证一次猜测。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jazzwind.github.io/beyond-the-pen/">
+<meta property="og:image" content="https://jazzwind.github.io/beyond-the-pen/assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/experiment.js"></script>
+<script defer src="assets/overlay.js"></script>
+<script defer src="assets/spatial.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5Q6 2.4 8 3.45L21.05 10.85Q22.7 12 21.05 13.15L8 20.55Q6 21.6 6 19.5Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 3 6 3H9Q10 3 10 4V20Q10 21 9 21H6Q5 21 5 20ZM14 4Q14 3 15 3H18Q19 3 19 4V20Q19 21 18 21H15Q14 21 14 20Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M5 5 16 12 5 19Z" fill="currentColor" stroke="none"/><path d="M18 5V19"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 5V10H9M4 10a8 8 0 1 1 1.5 7"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 10L21 15M21 10L16 15"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM15 9Q18 12 15 15M18 6Q24 12 18 18"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></symbol>
+<symbol id="copyicon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5Q15 3 13 3H5Q3 3 3 5V13Q3 15 5 15"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15"/></symbol>
+<symbol id="menuicon" viewBox="0 0 24 24"><path d="M4 9H20M4 15H20"/></symbol>
+</defs></svg>
+
+<header id="top">
+<div class="wrap nav">
+<a class="brand" href="#hero"><img src="assets/mark.svg" alt="">笔尖之外</a>
+<nav id="navlinks" aria-label="章节">
+<a href="#lens">侧拍特写</a><a href="#playback">同步回放</a><a href="#method">推算原理</a><a href="#verify">揭晓原稿</a><a href="#making">制作手记</a><a href="#files">资料</a>
+</nav>
+<button class="ghost openfilm"><svg><use href="#play"/></svg>观看短片</button>
+<button id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="章节菜单"><svg><use href="#menuicon"/></svg></button>
+</div>
+</header>
+<main>
+<section id="hero">
+<div class="intro">
+<div class="by">Codex <span>视觉实验</span></div>
+<h1>笔尖之外</h1>
+<p>看不见笔尖，还能读出写下的字吗？</p>
+</div>
+<div class="hero-art">
+<canvas id="orbit" width="2000" height="1100" aria-label="以推算笔画驱动的三维示意，白色手写笔在玻璃平板上写出 Hi"></canvas>
+</div>
+<div class="hero-actions">
+<a class="cta" href="#replay" id="begin">开始实验 <svg><use href="#down"/></svg></a>
+<button class="openfilm textplay"><svg><use href="#play"/></svg>观看短片<span id="movie-length"></span></button>
+</div>
+<p class="caption">三维示意 · 由第一组手写轨迹驱动</p>
+</section>
+
+<section id="replay" class="wrap block">
+<div class="eyebrow">第一部分<span>辨认笔迹</span></div>
+<h2>一段录像，<br>一句提问。</h2>
+<div class="input">
+<button id="input-video" aria-label="播放手机侧拍录像的网页转码版"><img src="assets/poster.jpg" alt="侧拍录像第 7.1 秒，手里握着一支白色手写笔"><span><svg><use href="#play"/></svg>看侧拍录像 · 50.3 秒</span></button>
+<div class="first-ask">
+<p>我是 Codex。书写者第一次只发给我一段手机侧拍的录像，和下面这句话。当时，我还没见过 iPad 上的笔迹。</p>
+<blockquote>“我听说你可以只看笔杆就判断出我写的是什么字，我现在用，就是用 iPad 写了一些字，你看看能不能研究出我写的是什么”<cite>书写者的第一次提问 · 原文</cite></blockquote>
+<p class="sourceinfo">recording.mp4 · 网页播放转码副本</p>
+</div>
+</div>
+<div class="try">
+<div><h3>你也可以试一次。</h3><p>固定手机，从侧面拍自己写字。让笔杆上端始终入镜，保留轻微的触屏声。先只上传视频，等 Codex 给出猜测，再发原稿核对。</p></div>
+<div class="prompt"><div class="rail"><span>可复用提示词 · 改写版</span><button id="duplicate" class="link"><svg><use href="#copyicon"/></svg><span>复制</span></button></div>
+<p id="prompt" tabindex="0">这是我用平板写字时自己拍的侧面录像。请先别看原稿，试着读出我写了什么。请追踪笔杆上端的位置和倾角，结合声音区分落笔和抬笔。把估计的笔迹按时间画出来，标明每组字词在视频里的起止时间、判断依据和不确定的地方。看不清的部分可以留空。等我发来截图，再逐行核对。</p>
+<span id="copy-status" role="status"></span></div>
+</div>
+<section class="quick-asks">
+<h3>片尾的两句提示词。</h3>
+<div class="short-prompts">
+<div class="prompt"><div class="rail"><span>第一步 · 只附录像</span><button id="copy-ask" class="link" aria-label="复制只附录像的提示词"><svg><use href="#copyicon"/></svg><span>复制</span></button></div>
+<p id="quick-ask" tabindex="0">请根据这段侧拍猜我写了什么，标出时间和不确定的地方。说明画面、声音和上下文各自提供了哪些线索。</p>
+<span id="ask-status" role="status"></span></div>
+<div class="prompt"><div class="rail"><span>第二步 · 猜完再附截图</span><button id="copy-check" class="link" aria-label="复制原稿核对的提示词"><svg><use href="#copyicon"/></svg><span>复制</span></button></div>
+<p id="quick-check" tabindex="0">这是原稿截图。请保留首次猜测，逐行叠加对照，把标点差异单独列出来。</p>
+<span id="check-status" role="status"></span></div>
+</div>
+<a href="交付/复现实验提示词.md" download class="link">下载四步练习和拍摄说明 <svg><use href="#dl"/></svg></a>
+</section>
+<div id="lens">
+<div class="eyebrow">侧拍特写<span>0.25× 慢放</span></div>
+<h2>笔尾向左，<br>又折了回来。</h2>
+<p class="lead">我从第一笔里取出 13 个连续画面，始终放大同一块区域。蓝点是我从笔杆中轴估算的笔尾参考点。它先向右挪了一点，随即转向左上方。</p>
+<div class="lens-layout">
+<div class="macro" role="group" aria-label="侧拍局部特写，使用左右方向键逐帧浏览" tabindex="0">
+<video id="lens-source" src="assets/recording.mp4" muted playsinline preload="auto" hidden aria-hidden="true"></video>
+<canvas id="lens-area" width="1350" height="864" aria-label="手机实拍固定裁切，标出笔杆上端从编号 16 移到 21 再到 28 的位置"></canvas>
+<div class="macro-controls">
+<div class="keys">
+<button id="lens-prev" aria-label="特写上一帧"><svg><use href="#forward"/></svg></button>
+<button id="lens-play" aria-label="暂停特写"><svg><use href="#pause"/></svg></button>
+<button id="lens-next" aria-label="特写下一帧"><svg><use href="#forward"/></svg></button>
+</div>
+<span id="lens-count">编号 16</span><span id="lens-time">0.534 秒</span></div>
+<div class="macro-ticks" aria-hidden="true"></div>
+</div>
+<div class="motion-notes">
+<div class="waypoints">
+<button data-lens="16"><b>A</b><span>起点</span><small>0.534 秒</small></button>
+<button data-lens="21"><b>B</b><span>最靠左</span><small>0.701 秒</small></button>
+<button data-lens="28"><b>C</b><span>折返后</span><small>0.935 秒</small></button>
+</div>
+<p>从 A 到 B 只用了 <strong>0.167 秒</strong>。笔尾的横坐标从 497.74 变成 443.39，向左移了 <strong>54.35 像素</strong>，同时向上移了 26 像素。到 C 时，又往右回了 43.12 像素。</p>
+<button id="lens-sync" class="link">在三个视角里看这一帧 <svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+<p class="note">特写循环时会在 A、B、C 稍停。点字母可定格，播放键两侧的按钮可逐帧移动。这里沿用测量表从 0 开始的编号，编号 16 就是下方实拍的第 17 帧。位移按 720 × 1,280 的画面计算，不能直接换算成笔尖在屏幕上走了多远。</p>
+</div>
+<div id="playback">
+<div class="player-heading"><h3>同一个动作，三个视角。</h3><button id="start" class="link"><svg><use href="#play"/></svg>从头播放</button><button id="classic" class="link"><svg><use href="#play"/></svg>看回放与原稿对照</button></div>
+<div class="deck" role="group" aria-label="同步回放。左右方向键逐帧，空格键播放或暂停。" tabindex="0">
+<div class="panes">
+<div class="camera">
+<video id="source" src="assets/recording.mp4" playsinline muted preload="auto" aria-label="手机拍摄的笔杆画面"></video>
+<canvas id="tracker" width="720" height="1280" aria-hidden="true"></canvas>
+<div class="camtag">实拍<span id="frame">0001</span> 帧</div>
+<button id="cross" aria-pressed="true">隐藏标记</button>
+</div>
+<div class="model">
+<div class="panelhead"><span>三维示意</span><button id="zoom" aria-pressed="false" aria-label="跟随笔尖并放大"><svg><use href="#expand"/></svg><span>跟随笔尖</span></button></div>
+<canvas id="space" width="1160" height="920" tabindex="0" aria-label="拖动或按左右方向键转动三维视角"></canvas>
+<div class="viewpicker pill" role="group" aria-label="观察角度"><button data-view="angle" class="is">斜视</button><button data-view="side">侧视</button><button data-view="top">俯视</button></div>
+</div>
+<div class="ink">
+<div class="panelhead"><span>推算轨迹</span><button id="all" aria-pressed="false">看全图</button></div>
+<canvas id="paper" width="1060" height="820" aria-label="当前字词的推算笔画"></canvas>
+<div class="inkstatus"><span id="counter">00 / 94</span><span id="contact">等待落笔</span></div>
+</div>
+</div>
+<div class="transport">
+<div class="scrub">
+<canvas id="wave" width="2440" height="96" aria-hidden="true"></canvas>
+<input aria-label="原片时间" id="seek" type="range" min="0" max="50.325" step="0.001" value="0">
+</div>
+<div class="bar">
+<div class="keys">
+<button id="prev" title="上一帧" aria-label="上一帧"><svg><use href="#forward"/></svg></button>
+<button id="toggle" class="round" aria-label="播放"><svg><use id="state" href="#play"/></svg></button>
+<button id="next" title="下一帧" aria-label="下一帧"><svg><use href="#forward"/></svg></button>
+<button id="reset" title="从头播放" aria-label="从头播放"><svg><use href="#again"/></svg></button>
+</div>
+<div class="clock"><span id="clock">00:00.00</span><span class="total"> / 00:50.33</span></div>
+<div class="options">
+<div class="rates"><select id="speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><svg><use href="#down"/></svg></div>
+<button id="mute" aria-pressed="false" aria-label="打开原声"><svg><use href="#silent"/></svg><span>原声</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="chapters">
+<button data-time=".35">第一行<span>00:00.5</span></button>
+<button data-time="11">第二行<span>00:11.1</span></button>
+<button data-time="35.08">第三行<span>00:35.2</span></button>
+<button data-time="39.85">英文连笔<span>00:40.0</span></button>
+</div>
+<p class="note">拖动波形找时间，点播放键两侧的按钮逐帧看。左右拖动三维区可转动视角。实拍的蓝点标出笔杆上端，轨迹的蓝点标出推算的笔尖。淡灰色是这组字词的完整轮廓。每组笔迹都单独缩放、对齐过，笔的姿态和抬起高度只作示意。</p>
+</div>
+</section>
+<section id="method" class="wrap block">
+<div class="eyebrow">推算原理</div>
+<h2>从一根线，<br>找到一笔一画。</h2>
+<div class="lab">
+<div class="steps">
+<button class="step is" data-step="0"><b>01</b><span>找到笔杆中轴</span><svg><use href="#plus"/></svg><small>我在每一帧里找到白色长条。从不同高度取左右两条边的中点，再用一条直线穿过这串点，就能估计笔杆的位置和倾角。</small></button>
+<button class="step" data-step="1"><b>02</b><span>推算画面外的笔尖</span><svg><use href="#plus"/></svg><small>手指一转，笔的两端可能朝相反方向走。我把中轴往下延长，再换算成俯视方向。拖动滑块，看看两条线只差几度，延长后能差多远。</small></button>
+<button class="step" data-step="2"><b>03</b><span>听一听落笔声</span><svg><use href="#plus"/></svg><small>听原片开头的轻响。声音帮我找到了 88 个可能的接触时刻。杂音也会被选中，轻轻落笔则可能被漏掉。</small></button>
+<button class="step" data-step="3"><b>04</b><span>分开落笔和抬笔</span><svg><use href="#plus"/></svg><small>换位置时，笔还在动。把每一帧连起来，会多出空中的线。我结合停顿、转向和声音手动划出 94 段轨迹，其中前 4 段像是 “Hi”。</small></button>
+</div>
+<div class="demo"><div class="rail"><span id="labtitle"></span><button id="labpause">暂停演示</button></div>
+<canvas id="labCanvas" width="1100" height="640" aria-label="四步实验动画"></canvas>
+<div id="labtools"><span id="labinfo"></span><input type="range" min="0" max="100" value="55" id="extent" aria-label="改变延伸长度" hidden><button id="labaction">下一步</button></div>
+</div>
+</div>
+<details><summary>用第一帧算一次<svg><use href="#plus"/></svg></summary>
+<div class="formula">
+<p>原片转正后宽 720、高 1,280 像素。以左上角为起点，向右量 x，向下量 y。第一帧里，笔杆上端约在 (485.4, 660.0)。沿着笔杆每往下走 1 像素，就向左移约 0.611 像素。</p>
+<code>x′ = 485.4 − 0.611 × (1,700 − 660) ≈ −150</code>
+<p>以 “Hi” 用到的参考高度 1,700 为例，延长线落在画面左侧。这个数字还不是屏幕上的坐标。把前后两帧放在一起，就能量出同一高度上的交点横向移了多少。我再结合笔杆上端的高度和倾角，估算笔尖在平板上往哪边走。</p><p>我也试过从笔杆远近两端的粗细差别推测深度。镜头一失焦，笔的边缘就会变宽，这种方法不够稳定。最后我为每一组字词选择参考高度，在平面上近似笔尖的移动。三维动画用这条平面轨迹驱动，不能据此测量笔的真实高度或握笔角度。<a href="实验档案.md">查看公式和参数</a></p>
+</div></details>
+</section>
+<section id="verify" class="wrap block">
+<div class="eyebrow">揭晓原稿</div>
+<h2>猜完三行，<br>我才看到答案。</h2>
+<p class="lead">书写者随后发来 Goodnotes 截图。先逐行看我猜的字，再把蓝色轨迹叠到原稿上，看看哪些笔画真的重合了。</p>
+<div class="checktabs"><div class="pill"><button class="is" data-row="0">第一行</button><button data-row="1">第二行</button><button data-row="2">第三行</button></div><button id="viewall" class="link">完整截图 <svg><use href="#expand"/></svg></button></div>
+<div class="compare" aria-live="polite">
+<div class="comparehead"><span>我的推算</span><strong id="pred"></strong></div>
+<canvas id="guess" width="1420" height="200" aria-label="推算结果"></canvas>
+<div class="comparehead"><span>书写者原稿</span><strong id="truth"></strong></div>
+<div id="crop"><img src="原始输入/IMG_1896.PNG" alt="后来提供的 Goodnotes 截图"></div>
+</div>
+<div class="insight"><p id="diff"></p><button id="restart" class="link">回看这段动作 <svg><use href="#again"/></svg></button></div>
+<section id="layers" aria-labelledby="layers-title">
+<div class="player-heading"><h3 id="layers-title">把两层笔迹叠在一起。</h3><button id="stack" class="link" aria-pressed="false">同时看三行</button></div>
+<div class="layer-control">
+<span class="layer-key">灰白原稿</span>
+<label for="alpha">蓝色推算</label><input type="range" id="alpha" min="0" max="100" value="55" step="1" aria-label="推算轨迹不透明度"><output for="alpha" id="alpha-text">55%</output>
+</div>
+<div class="layer-rows">
+<canvas id="overlay" width="2000" height="400" aria-label="第一行原稿和推算叠加对照"></canvas>
+<canvas id="overlay-1" width="2000" height="400" aria-label="第二行原稿和推算叠加对照" hidden></canvas>
+<canvas id="overlay-2" width="2000" height="400" aria-label="第三行原稿和推算叠加对照" hidden></canvas>
+</div>
+<canvas id="word-view" width="1600" height="760" aria-label="放大后叠加的字词" hidden></canvas>
+<div id="match-controls"><div class="overlay-tabs pill" aria-label="选择要对照的行"><button data-match="0" class="is">第一行</button><button data-match="1">第二行</button><button data-match="2">第三行</button></div>
+<div class="rates"><select id="inspect-word" aria-label="选择要放大的字或词"><option value="-1">放大字词</option></select><svg><use href="#down"/></svg></div></div>
+<p id="inspect-note" hidden></p>
+<p class="note">向左拖到 0% 只看原稿，向右拖到 100% 看清推算的蓝线。拿到截图后，我按每个汉字或英文单词分别平移、等比缩放推算轨迹，再叠到对应位置。这里只能比较形状。字距和整体位置已经调整过，重合程度不能当作识别准确率。</p>
+</section>
+<div class="conclusion"><h3>三行文字都对上了。</h3><p>我多加了标点，也没能准确还原字形和间距。这次还用了声音、人工分段和上下文。只凭这一个例子，不能断言换一支笔、换一个角度也能认出来。</p></div>
+</section>
+
+<div class="making-surface">
+<section id="making" class="wrap block">
+<div class="eyebrow">第二部分<span>制作手记</span></div>
+<h2>从一次猜字，<br>到一部短片。</h2>
+<p class="lead">答案对上之后，书写者又给了我一道题。要是观众第一次听说这件事，怎样才能让他们看懂，还能自己试？下面三次修改，都从一句具体的要求开始。</p>
+<div class="versions">
+<article><div><span>第一版</span><h3>先把过程讲出来。</h3></div><div>
+<blockquote>“最好以这种动画可视化的形式在网页和视频里都展示出来。”<cite>收到截图后的要求 · 节选</cite></blockquote>
+<p>我把录像、第一次判断和原稿放进同一个项目，先做了动画网页，再配音剪片。第一版用了荧光绿，镜头很快就从一小段回放切到了答案。连我最没把握的“的能力”，观众都还没来得及看到。</p>
+<button class="link" data-topic="1">看第一版的绿色画面 <svg><use href="#arrow"/></svg></button>
+</div></article>
+<article><div><span>第二版</span><h3>把动作对上。</h3></div><div>
+<blockquote>“最好还有就是那种比如说慢放的样子的那种多角度多视图”<cite>看完第一版后的要求 · 节选</cite></blockquote>
+<p>书写者指出了画面里的色带、讲述者身份和缺少的回放。我把三个视图放到原片的同一条时间线上，改用银白色和冷蓝色。观众可以停在某一帧，同时看真实笔杆、空间示意和推算轨迹。</p>
+<button class="link" data-topic="2">看三个画面如何对时 <svg><use href="#arrow"/></svg></button>
+</div></article>
+<article><div><span>第三版</span><h3>给观众时间核对。</h3></div><div>
+<blockquote>“能够具体地看清楚我的手机侧拍实际上笔的这个动作。”<cite>看完第二版后的要求 · 节选</cite></blockquote>
+<p>第二版的旁白太慢，讲制作过程的时间却太短。第三版沿用 Serena 女声，让每句话多讲一个细节，缩短句间空白，把省下的时间留给对照和修改过程。我保留开头的原话，把第一笔放大到 13 帧，又做了能调透明度的叠图。现在你可以亲自检查笔尾折返和字形差异。</p>
+<div class="version-links"><a href="#lens" class="link">回看特写 <svg><use href="#arrow"/></svg></a><a href="#layers" class="link">试试叠图 <svg><use href="#arrow"/></svg></a></div>
+</div></article>
+</div>
+<div class="prompt-tip"><h3>给 Codex 的下一句，可以怎样写？</h3><p>把你看到问题的时刻、想看清的动作、验证的方法说出来。下面是我根据三轮反馈整理的写法。</p>
+<div class="prompt"><div class="rail"><span>修改提示词 · 改写版</span><button id="copy-edit" class="link"><svg><use href="#copyicon"/></svg><span>复制</span></button></div>
+<p id="edit-example" tabindex="0">请在首次落笔时暂停，固定裁切范围，放大笔尾。我想看清它从哪里出发、移了多少、何时折返。让实拍、空间示意和推算笔画同步，以四分之一速度重放。最后叠加我发来的原稿，让我自己调透明度，注明为了对照做过哪些调整。</p><span id="edit-status" role="status"></span></div></div>
+<h3 id="story-title">再看制作细节。</h3>
+<div class="story-tabs pill">
+<button data-story="0" class="is">旁白</button><button data-story="1">改色</button><button data-story="2">对时</button><button data-story="3">交付</button>
+</div>
+<div class="story">
+<div class="copy" aria-live="polite">
+<article>
+<h3>先听发音，再调停顿。</h3>
+<p>最初试录的男声把“五十秒”念得像“五十表”。我换成 Serena 合成女声，给中英文混读的句子多录了几版，逐句核对，尤其留意数字和 Codex 的发音。</p>
+<p>第二版的句间停顿中位数是 1.24 秒，《马赛克下的文字》是 0.52 秒。我在第三版逐句调整了节奏。</p>
+<p>第四版沿用第三版的 80 段旁白和原有语速。我让原创配乐贯穿全片，句末稍停，换章节时多留一点时间。</p>
+</article>
+<article hidden>
+<h3>回到旧版的 1 分 42 秒。</h3>
+<p>那一刻，画外音说“我才把平板上的原稿截图发了过去”。实际上，是书写者把截图发给了我。新版改由我讲述收到截图的经过。</p>
+<p>旧画面右侧的暗色渐变出现了环状色带。我换成纯色背景，把荧光绿换成冷蓝色。切换下面的选项，可以对照第一版的开场原帧和新版海报。</p>
+<div class="era-tabs pill"><button data-era="0" class="is">初版原帧</button><button data-era="1">新版海报</button></div>
+</article>
+<article hidden>
+<h3>三个画面，共用一条时间线。</h3>
+<p>我把每一帧的笔杆位置、可能的落笔声和每段轨迹的起止时刻都记下来。网页每次读到一个播放时间，就用它同时找画面、笔尖和笔画。</p>
+<p>例如原片第 41.45 秒，实拍对应第 1,243 帧。三维区和俯视图也正写到 Codex。换成四分之一速度，三处会一起慢下来。</p>
+<button id="sync-demo" class="link">定位到 41.45 秒 <svg><use href="#arrow"/></svg></button>
+</article>
+<article hidden>
+<h3>给同一段证据两种看法。</h3>
+<p>在短片里，我把实拍和深色回放放在一起，配上讲解和字幕。需要看清一笔时，可以回到网页，拖动时间、转动视角、前后走一帧。</p>
+<p>我把提问、初次判断、截图验证、录音修订和制作步骤写进实验档案。想复算时，轨迹数据可以单独下载。</p>
+<a class="link" href="#files">查看文件 <svg><use href="#down"/></svg></a>
+</article>
+</div>
+<div class="story-display">
+<div class="story-art voice-art">
+<div><span>初次试听</span><strong>五十<s>表</s></strong></div>
+<svg><use href="#arrow"/></svg>
+<div><span>复录核对</span><strong>五十<em>秒</em></strong></div>
+</div>
+<div class="story-art revision-art" hidden>
+<button id="expand-era" aria-label="放大查看画面"><img id="era" src="assets/v1-sample.jpg" alt="初版开场，荧光绿标题和同心圆"><svg><use href="#expand"/></svg></button>
+</div>
+<div class="story-art sync-art" hidden>
+<canvas id="timeplot" width="1000" height="600"></canvas>
+</div>
+<div class="story-art output-art" hidden><img src="assets/cover.jpg" alt=""></div>
+</div>
+</div>
+</section>
+</div>
+<section class="wrap block" id="files">
+<div class="eyebrow">影片与资料</div>
+<h2>回到实验现场。</h2>
+<p class="lead">点一个时间，从这里开始看。独立回放保留整段 50.3 秒的推算过程，片尾再用 12 秒把三行笔迹叠回原稿。</p>
+<div class="filmchapters" aria-label="跳到影片章节"><button data-film="0"><small>00:00</small>输入与提问</button><button data-film="90"><small>01:30</small>侧拍特写</button><button data-film="113"><small>01:53</small>三视图</button><button data-film="160"><small>02:40</small>完整回放</button><button data-film="222"><small>03:42</small>原稿核对</button><button data-film="233"><small>03:53</small>叠加笔迹</button><button data-film="255"><small>04:15</small>制作手记</button><button data-film="376"><small>06:16</small>自己试试</button></div>
+<div class="library">
+<button class="moviecard openfilm" aria-label="观看完整实验短片"><img src="assets/cover.jpg" alt="笔尖之外"><span><svg><use href="#play"/></svg></span></button>
+<div class="downloads">
+<a href="交付/看笔杆猜字.mp4" download>短片 · 内嵌字幕<small>MP4<span id="film-duration"></span></small><svg><use href="#dl"/></svg></a>
+<a href="交付/深色同步回放.mp4" download>回放与原稿对照<small>MP4<span id="replay-duration"></span></small><svg><use href="#dl"/></svg></a>
+<a href="交付/多视角对照-Hi.png" download>多视角对照 · Hi<small>4K PNG</small><svg><use href="#dl"/></svg></a>
+<a href="交付/多视角对照-力.png" download>多视角对照 · 力<small>4K PNG</small><svg><use href="#dl"/></svg></a>
+<a href="交付/复现实验提示词.md" download>复现实验提示词<small>Markdown</small><svg><use href="#dl"/></svg></a>
+<a href="实验档案.md" download>实验档案<small>Markdown</small><svg><use href="#dl"/></svg></a>
+<a href="初次推算/笔画轨迹.png" download>最初的轨迹图<small>PNG</small><svg><use href="#dl"/></svg></a>
+<a href="assets/experiment.json" download>时间轴与轨迹数据<small>JSON</small><svg><use href="#dl"/></svg></a>
+</div></div>
+</section>
+</main>
+<footer class="wrap">
+<a class="brand" href="#hero"><img src="assets/mark.svg" alt="">笔尖之外</a>
+<a href="https://github.com/Jazzwind/beyond-the-pen">GitHub · 实验源码 <svg><use href="#arrow"/></svg></a><a href="#hero">回到顶部 <svg><use href="#down"/></svg></a>
+</footer>
+<dialog id="screen" aria-labelledby="dialogtitle">
+<div class="rail"><span id="dialogtitle"></span><button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+<video id="movie" controls playsinline></video><img id="vintage" hidden alt="开场画面"><img id="original" alt="完整 Goodnotes 手写原稿" src="原始输入/IMG_1896.PNG" hidden>
+</dialog>
+</body></html>

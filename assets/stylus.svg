@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 76">
+<defs>
+<linearGradient id="alloy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#90949d"/><stop offset=".03" stop-color="#ebeff4"/><stop offset=".18" stop-color="#fdfefe"/><stop offset=".32" stop-color="#f6f6f7"/><stop offset=".64" stop-color="#d1d4dd"/><stop offset=".9" stop-color="#818997"/><stop offset="1" stop-color="#555e70"/></linearGradient>
+<linearGradient id="reflect" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#94b5ff" stop-opacity=".3"/><stop offset=".18" stop-color="#fff" stop-opacity=".05"/><stop offset=".7" stop-color="#8299bf" stop-opacity=".15"/><stop offset="1" stop-color="#838897" stop-opacity=".26"/></linearGradient>
+<path id="shape" d="M87 13Q102 4 122 4H1060A34 34 0 0 1 1060 72H122Q102 72 87 63Z"/>
+</defs>
+<path d="M1 38Q1 35 6 33L36 26V50L6 43Q1 42 1 38" fill="url(#alloy)"/>
+<path d="M35 27H40V49H35Z" fill="#505867"/>
+<path d="M37 26 87 13V63L37 50Z" fill="url(#alloy)"/>
+<use href="#shape" fill="url(#alloy)"/><use href="#shape" fill="url(#reflect)"/>
+<path d="M90 15Q104 6 122 6H1060Q1083 8 1089 23L106 23Z" fill="#f9fbff" opacity=".3"/>
+</svg>
