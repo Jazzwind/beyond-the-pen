@@ -49,6 +49,7 @@ python analysis/rebuild.py --svg strokes.svg
 | 按一个字查帧号和参数 | [实验档案](实验档案.md) · [逐帧数据](assets/experiment.json) · [分析代码](analysis/) |
 | 看清落笔的瞬间 | [四视角图 · Hi](交付/多视角对照-Hi.png) · [四视角图 · 力](交付/多视角对照-力.png) |
 | 修改网页和同步效果 | [页面](index.html) · [播放控制](assets/site.js) · [空间示意](assets/spatial.js) · [笔迹叠图](assets/overlay.js) |
+| 重绘影片中的一个镜头 | [渲染步骤](production/README.md) · [镜头和时间线](production/film.cjs) · [四视角制图](production/plate.cjs) |
 | 拍一段自己的录像 | [拍摄方法与四步提示词](交付/复现实验提示词.md) · [从第一版到第四版](https://jazzwind.github.io/beyond-the-pen/#making) |
 
 ## 材料来源
