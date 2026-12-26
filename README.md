@@ -2,7 +2,9 @@
 
 **只拍到笔杆，能猜出 iPad 上写了什么吗？**
 
-[打开互动实验](https://jazzwind.github.io/beyond-the-pen/)　·　[观看 06:40 短片](https://jazzwind.github.io/beyond-the-pen/交付/看笔杆猜字.mp4)　·　[阅读实验档案](实验档案.md)　·　[自己试一次](交付/复现实验提示词.md)
+[打开互动实验](https://jazzwind.github.io/beyond-the-pen/)　·　[阅读实验档案](实验档案.md)　·　[自己试一次](交付/复现实验提示词.md)
+
+[在 B 站观看](https://www.bilibili.com/video/BV15MSjz1E45/) · [在小红书观看](https://xhslink.com/o/7UWeSEvaAQv) · [直接播放 MP4（06:40）](https://jazzwind.github.io/beyond-the-pen/交付/看笔杆猜字.mp4)
 
 [![笔尖之外，点击打开互动实验](assets/cover.jpg)](https://jazzwind.github.io/beyond-the-pen/)
 

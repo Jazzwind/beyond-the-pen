@@ -30,7 +30,7 @@ nav{gap:34px;margin-left:auto;color:var(--soft);font-size:13px}
 .ghost{gap:6px;font-size:13px;font-weight:500;padding:8px 17px;border:1px solid #ffffff4a;border-radius:40px}
 .ghost svg{width:12px}
 #menu{display:none}
-#hero{height:100svh;max-height:1210px;min-height:690px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;text-align:center;padding:calc(var(--header) + clamp(15px,4svh,65px)) 0 clamp(24px,4.4svh,60px);overflow:hidden}
+#hero{height:100svh;max-height:1210px;min-height:690px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;justify-items:center;text-align:center;padding:calc(var(--header) + clamp(15px,4svh,65px)) 0 clamp(24px,4.4svh,60px);overflow:hidden}
 .intro{position:relative;z-index:1}
 .by{font-size:clamp(15px,1.25vw,20px);color:#d3d7e4;letter-spacing:-.02em;font-weight:600}
 .by span{margin-left:.15em;font-size:.91em;font-weight:500}
@@ -40,6 +40,13 @@ h1{font-size:clamp(74px,min(10vw,12svh),155px);font-weight:700;line-height:1.18;
 .hero-art{min-height:0;display:grid;place-items:center;position:relative;width:100%;pointer-events:none}
 .hero-art canvas{position:absolute;height:109%;width:auto;max-width:100%;object-fit:contain}
 .hero-actions{justify-content:center;gap:32px;z-index:1}
+.watch-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,22px);position:relative;margin-top:10px;color:var(--soft);font-size:14px}
+.watch-links a{display:inline-flex;align-items:center;min-height:44px;gap:4px;white-space:nowrap}
+.watch-links a:hover,.watch-links a:focus-visible{color:var(--blue)}
+.watch-links svg{width:1em;transform:rotate(-45deg)}
+.watch-links::before{content:"";width:1px;height:13px;background:#ffffff38;order:1}
+.watch-links a:last-child{order:2}
+#hero .watch-links+.caption{margin-top:2px}
 .cta,.textplay{gap:9px;font-size:16px;font-weight:500;line-height:1;white-space:nowrap}
 .cta{padding:17px 25px 17px 28px;background:#2569ed;color:#fff;border-radius:44px}
 .cta svg{width:17px;stroke-width:2}
